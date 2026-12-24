@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European Volleyball Schedule</title>
+<meta name="description" content="Daily match schedule for professional volleyball in Italy, Poland, Turkey, France and the European cups, with links to watch.">
+<meta property="og:title" content="European Volleyball Schedule">
+<meta property="og:description" content="Every day's pro volleyball matches in Europe, in your time zone, with links to watch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4a4f'/%3E%3Cpath d='M5 9h22v14H5zM16 9v14' fill='none' stroke='%23ff8a4c' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1>European Volleyball Schedule</h1>
+    <label class="tz">Times shown in <select id="tz"></select></label>
+  </div>
+</header>
+<nav class="days" aria-label="Choose a day">
+  <div class="wrap days-in">
+    <button id="prev" class="arrow" aria-label="Previous week">‹</button>
+    <div id="strip" class="strip"></div>
+    <button id="next" class="arrow" aria-label="Next week">›</button>
+    <button id="today" class="today">Today</button>
+    <label class="jump"><span class="sr">Jump to date</span><input type="date" id="date"></label>
+  </div>
+</nav>
+<main class="wrap">
+  <form class="filters" onsubmit="return false">
+    <input type="search" id="q" placeholder="Find a team, any date" aria-label="Find a team, any date" autocomplete="off">
+    <select id="comp" aria-label="Competition"></select>
+    <div class="seg" role="group" aria-label="Men or women">
+      <button type="button" data-g="" aria-pressed="true">All</button><button type="button" data-g="w" aria-pressed="false">Women</button><button type="button" data-g="m" aria-pressed="false">Men</button>
+    </div>
+    <label class="check"><input type="checkbox" id="free"> Free to watch</label>
+    <label class="check"><input type="checkbox" id="hide"> Hide scores</label>
+  </form>
+  <p id="stale" class="stale" hidden></p>
+  <h2 id="title" aria-live="polite">Loading matches…</h2>
+  <div id="list"></div>
+  <section class="guide">
+    <h2>Where to watch each league</h2>
+    <p>Streams depend on your country and most need a subscription. A solid button opens that exact match. An outlined button opens the broadcaster's site.</p>
+    <div class="table"><table id="guide"><thead><tr><th>Competition</th><th>Where it streams</th><th>Schedule from</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p id="updated"></p>
+  <p>Not affiliated with any league or broadcaster. Times can change, so check with the broadcaster before a big match. Italian women's league, CEV Cup and Challenge Cup fixtures come from Wikipedia under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</footer>
+<noscript><p class="wrap">This schedule needs JavaScript to show matches in your time zone.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
